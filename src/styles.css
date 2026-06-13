@@ -1,0 +1,274 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-sans: "Inter", system-ui, sans-serif;
+  --color-paper: #f6f4f0;
+  --color-clay: #c79a7a;
+  --color-clay-dark: #a67c5a;
+  --color-charcoal: #1a1a1a;
+  --color-warm-100: #faf8f5;
+  --color-warm-200: #f0ebe4;
+  --color-warm-300: #e5ddd3;
+  --color-sage: #8b9d83;
+  --color-sage-dark: #6b7d63;
+}
+
+/* ---- Spring Motion Animations ---- */
+@keyframes spring-up {
+  0% {
+    transform: translateY(80px) scale(0.92);
+    opacity: 0;
+    filter: blur(8px);
+  }
+  60% {
+    transform: translateY(-8px) scale(1.02);
+    opacity: 1;
+    filter: blur(0px);
+  }
+  80% {
+    transform: translateY(3px) scale(0.995);
+  }
+  100% {
+    transform: translateY(0) scale(1);
+    opacity: 1;
+    filter: blur(0px);
+  }
+}
+
+@keyframes spring-down {
+  0% {
+    transform: translateY(-60px) scale(0.94);
+    opacity: 0;
+    filter: blur(6px);
+  }
+  55% {
+    transform: translateY(6px) scale(1.015);
+    opacity: 1;
+    filter: blur(0px);
+  }
+  75% {
+    transform: translateY(-2px) scale(0.998);
+  }
+  100% {
+    transform: translateY(0) scale(1);
+    opacity: 1;
+    filter: blur(0px);
+  }
+}
+
+@keyframes spring-scale {
+  0% {
+    transform: scale(0.85);
+    opacity: 0;
+  }
+  50% {
+    transform: scale(1.06);
+    opacity: 1;
+  }
+  70% {
+    transform: scale(0.98);
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes slide-in-right {
+  0% {
+    transform: translateX(60px);
+    opacity: 0;
+    filter: blur(4px);
+  }
+  60% {
+    transform: translateX(-4px);
+    opacity: 1;
+    filter: blur(0px);
+  }
+  100% {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+@keyframes fade-in {
+  0% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+@keyframes zoom-in-slow {
+  0% {
+    transform: scale(1);
+  }
+  100% {
+    transform: scale(1.08);
+  }
+}
+
+@keyframes zoom-pulse {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.03);
+  }
+}
+
+@keyframes badge-pop {
+  0% {
+    transform: scale(0) rotate(-8deg);
+    opacity: 0;
+  }
+  50% {
+    transform: scale(1.15) rotate(2deg);
+    opacity: 1;
+  }
+  70% {
+    transform: scale(0.95) rotate(-1deg);
+  }
+  100% {
+    transform: scale(1) rotate(0deg);
+    opacity: 1;
+  }
+}
+
+@keyframes cursor-bounce {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+@keyframes gradient-shift {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+@keyframes float-gentle {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+/* ---- Animation Utility Classes ---- */
+.animate-spring-up {
+  animation: spring-up 0.7s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+
+.animate-spring-down {
+  animation: spring-down 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+
+.animate-spring-scale {
+  animation: spring-scale 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+
+.animate-slide-in-right {
+  animation: slide-in-right 0.55s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+
+.animate-fade-in {
+  animation: fade-in 0.4s ease-out forwards;
+}
+
+.animate-zoom-in-slow {
+  animation: zoom-in-slow 8s ease-out forwards;
+}
+
+.animate-zoom-pulse {
+  animation: zoom-pulse 3s ease-in-out infinite;
+}
+
+.animate-badge-pop {
+  animation: badge-pop 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+
+.animate-cursor-bounce {
+  animation: cursor-bounce 2s ease-in-out infinite;
+}
+
+.animate-gradient-shift {
+  animation: gradient-shift 8s ease infinite;
+  background-size: 200% 200%;
+}
+
+.animate-float-gentle {
+  animation: float-gentle 4s ease-in-out infinite;
+}
+
+/* ---- Delay Utilities ---- */
+.delay-100 { animation-delay: 100ms; }
+.delay-200 { animation-delay: 200ms; }
+.delay-300 { animation-delay: 300ms; }
+.delay-400 { animation-delay: 400ms; }
+.delay-500 { animation-delay: 500ms; }
+.delay-600 { animation-delay: 600ms; }
+.delay-700 { animation-delay: 700ms; }
+.delay-800 { animation-delay: 800ms; }
+.delay-1000 { animation-delay: 1000ms; }
+.delay-1200 { animation-delay: 1200ms; }
+.delay-1500 { animation-delay: 1500ms; }
+
+/* ---- Color Grading Overlay ---- */
+.grade-warm {
+  filter: brightness(1.05) contrast(1.08) saturate(0.82) sepia(0.04);
+}
+
+.grade-cinematic {
+  filter: brightness(1.02) contrast(1.12) saturate(0.75) sepia(0.06);
+}
+
+/* ---- Warm overlay for premium feel ---- */
+.warm-overlay {
+  background: linear-gradient(
+    135deg,
+    rgba(199, 154, 122, 0.08) 0%,
+    rgba(139, 157, 131, 0.05) 50%,
+    rgba(199, 154, 122, 0.06) 100%
+  );
+}
+
+/* ---- Scene background textures ---- */
+.bg-grain {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.78' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.035'/%3E%3C/svg%3E");
+  background-size: 340px 340px;
+}
+
+/* ---- Text shadow for readability on video ---- */
+.text-shadow-premium {
+  text-shadow:
+    0 1px 2px rgba(0, 0, 0, 0.3),
+    0 4px 12px rgba(0, 0, 0, 0.2),
+    0 8px 24px rgba(0, 0, 0, 0.15);
+}
+
+/* ---- Highlight ring for sidebar buttons ---- */
+.highlight-ring {
+  box-shadow:
+    0 0 0 3px rgba(199, 154, 122, 0.6),
+    0 0 0 6px rgba(199, 154, 122, 0.2),
+    0 8px 32px rgba(199, 154, 122, 0.3);
+  animation: zoom-pulse 2s ease-in-out infinite;
+}
+
+/* ---- Micro interaction badge ---- */
+.micro-badge {
+  backdrop-filter: blur(12px) saturate(1.1);
+  -webkit-backdrop-filter: blur(12px) saturate(1.1);
+}
